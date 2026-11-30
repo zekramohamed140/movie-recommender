@@ -18,7 +18,7 @@ st.set_page_config(page_title="Movie Recommender", page_icon="🎬")
 # ---------- Style ----------
 st.markdown("""
 <style>
-h1 {color: #6c5ce7; text-align: center;}
+h1 {color: #8B9A46; text-align: center;}
 </style>
 """, unsafe_allow_html=True)
 
