@@ -57,3 +57,6 @@ Download and extract MovieLens 100K, install `matplotlib` and Jupyter, then run 
 ## Credits
 - F. M. Harper and J. A. Konstan (2015). The MovieLens Datasets: History and Context. GroupLens.
 - This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+## Author
+Zekra Mohamed - [LinkedIn](https://www.linkedin.com/in/zekra-mohamed-02b481335) - [GitHub](https://github.com/zekramohamed140)
