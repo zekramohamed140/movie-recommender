@@ -3,6 +3,7 @@
 A recommendation system based on collaborative filtering, with a website that suggests movies from the movies and genres you like.
 
 **Live demo:** https://movie-recommender-cldhqwb9caktstvcnmxwak.streamlit.app/
+<img width="1205" height="885" alt="image" src="https://github.com/user-attachments/assets/27a4faed-090e-4e51-8c2e-2a894635aced" />
 
 ## Features
 - Pick movies you like, one or more genres, or both
