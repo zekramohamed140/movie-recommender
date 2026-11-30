@@ -1,14 +1,29 @@
-# Movie Recommendation System
+# 🎬 Movie Recommendation System
 
-## Goal
-Recommend unseen movies to users with collaborative filtering.
+A recommendation system based on collaborative filtering, with a website that suggests movies from the movies and genres you like.
 
-## Dataset
-MovieLens 100K: 943 users, 1682 movies, 100000 ratings, sparsity 93.7%.
+**Live demo:** https://movie-recommender-cldhqwb9caktstvcnmxwak.streamlit.app/
 
-## Methods
-User-based CF, item-based CF and truncated SVD, compared with a popularity baseline.
-Settings were tuned on a validation split. Tools: Python, Pandas, NumPy, Scikit-learn.
+## Features
+- Pick movies you like, one or more genres, or both
+- Filter by release year
+- Posters and descriptions from TMDB (needs an API key)
+- "Because you liked ..." explanation under suggestions
+
+## Analysis (`movie_recommendation.ipynb`)
+- Exploratory data analysis
+- User-item matrix
+- User-based collaborative filtering (cosine similarity)
+- Item-based collaborative filtering
+- Matrix factorization (truncated SVD)
+- Tuning on a validation split
+- Evaluation with Precision@K against a popularity baseline
+
+## Data
+| Part | Dataset |
+|---|---|
+| Notebook | MovieLens 100K |
+| Website | MovieLens latest-small (ratings up to 2018) |
 
 ## Results (Precision@10)
 | Method | Precision@10 |
@@ -16,14 +31,29 @@ Settings were tuned on a validation split. Tools: Python, Pandas, NumPy, Scikit-
 | Popularity (baseline) | 0.1325 |
 | User-based CF | 0.2183 |
 | Item-based CF | 0.2210 |
-| SVD | 0.2662 |
+| **SVD** | **0.2662** |
 
-Best method: SVD.
+- SVD performed best: on average 2.7 of its top 10 movies were liked in the hidden data, about twice the popularity baseline.
+- User-based and item-based CF gave similar results, and both beat the baseline.
+- A likely reason SVD did better is that it learns general taste patterns, so it can connect users even when they rated few of the same movies.
+- Unrated movies count as misses, so Precision@10 can understate the quality of the recommendations.
 
-## Files
-- movie_recommendation.ipynb: analysis, models and evaluation
-- app.py: website that suggests movies from the movies or genres you choose (uses MovieLens latest-small, with TMDB posters)
+## Tools
+Python, Pandas, NumPy, Scikit-learn, Matplotlib, Streamlit
 
-## Run
-pip install -r requirements.txt matplotlib
+## Run the website
+```
+pip install -r requirements.txt
 streamlit run app.py
+```
+For posters, add this to Streamlit secrets (never commit your key):
+```
+TMDB_API_KEY = "your_key"
+```
+
+## Run the notebook
+Download and extract MovieLens 100K, install `matplotlib` and Jupyter, then run all cells.
+
+## Credits
+- F. M. Harper and J. A. Konstan (2015). The MovieLens Datasets: History and Context. GroupLens.
+- This product uses the TMDB API but is not endorsed or certified by TMDB.
